@@ -15,6 +15,7 @@ public class MainActivity extends AppCompatActivity {
 
     EditText resultBox;
     int val=-1;
+    int currNum=-1;
     String operator="";
 
     int performOperation(int val, int currNum, String operator){
@@ -31,8 +32,13 @@ public class MainActivity extends AppCompatActivity {
             resultBox.setText(Integer.toString(res));
             return res;
         } else if (operator.equals("/")){
-            int res=val/currNum;
-            resultBox.setText(Integer.toString(res));
+            int res=-1;
+            if(currNum==0) {
+                res = val / currNum;
+                resultBox.setText(Integer.toString(res));
+            }else{
+                resultBox.setText("cant be divide by zero");
+            }
             return res;
         } else{
             return -1;
@@ -72,6 +78,10 @@ public class MainActivity extends AppCompatActivity {
 
         resultBox=findViewById(R.id.resultBox);
 
+        equalToButton.setOnClickListener(e->{
+            val=performOperation(val, currNum, operator);
+        });
+
         clearButton.setOnClickListener(e->{
             resultBox.setText("");
             val=-1;
@@ -79,9 +89,11 @@ public class MainActivity extends AppCompatActivity {
         });
 
         num9Button.setOnClickListener(e->{
-            int currNum=9;
-            if(!operator.equals("") && val!=-1){
-                val=performOperation(val, currNum, operator);
+            currNum=9;
+            if(val!=-1 && operator.equals("")){
+                val=(val*10)+currNum;
+                resultBox.setText(Integer.toString(val));
+            } else if(!operator.equals("") && val!=-1){
                 operator="";
             } else{
                 val=currNum;
@@ -90,10 +102,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         num8Button.setOnClickListener(e->{
-            int currNum=8;
-            if(!operator.equals("") && val!=-1){
-                val=performOperation(val, currNum, operator);
-                operator="";
+            currNum=8;
+            if(val!=-1 && operator.equals("")) {
+                val = (val * 10) + currNum;
+                resultBox.setText(Integer.toString(val));
             } else{
                 val=currNum;
                 resultBox.setText(Integer.toString(val));
@@ -101,10 +113,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         num7Button.setOnClickListener(e->{
-            int currNum=7;
-            if(!operator.equals("") && val!=-1){
-                val=performOperation(val, currNum, operator);
-                operator="";
+            currNum=7;
+            if(val!=-1 && operator.equals("")) {
+                val = (val * 10) + currNum;
+                resultBox.setText(Integer.toString(val));
             } else{
                 val=currNum;
                 resultBox.setText(Integer.toString(val));
@@ -112,10 +124,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         num6Button.setOnClickListener(e->{
-            int currNum=6;
-            if(!operator.equals("") && val!=-1){
-                val=performOperation(val, currNum, operator);
-                operator="";
+            currNum=6;
+            if(val!=-1 && operator.equals("")){
+                val=(val*10)+currNum;
+                resultBox.setText(Integer.toString(val));
             } else{
                 val=currNum;
                 resultBox.setText(Integer.toString(val));
@@ -123,10 +135,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         num5Button.setOnClickListener(e->{
-            int currNum=5;
-            if(!operator.equals("") && val!=-1){
-                val=performOperation(val, currNum, operator);
-                operator="";
+            currNum=5;
+            if(val!=-1 && operator.equals("")){
+                val=(val*10)+currNum;
+                resultBox.setText(Integer.toString(val));
             } else{
                 val=currNum;
                 resultBox.setText(Integer.toString(val));
@@ -134,10 +146,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         num4Button.setOnClickListener(e->{
-            int currNum=4;
-            if(!operator.equals("") && val!=-1){
-                val=performOperation(val, currNum, operator);
-                operator="";
+            currNum=4;
+            if(val!=-1 && operator.equals("")){
+                val=(val*10)+currNum;
+                resultBox.setText(Integer.toString(val));
             } else{
                 val=currNum;
                 resultBox.setText(Integer.toString(val));
@@ -145,10 +157,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         num3Button.setOnClickListener(e->{
-            int currNum=3;
-            if(!operator.equals("") && val!=-1){
-                val=performOperation(val, currNum, operator);
-                operator="";
+            currNum=3;
+            if(val!=-1 && operator.equals("")){
+                val=(val*10)+currNum;
+                resultBox.setText(Integer.toString(val));
             } else{
                 val=currNum;
                 resultBox.setText(Integer.toString(val));
@@ -156,10 +168,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         num2Button.setOnClickListener(e->{
-            int currNum=2;
-            if(!operator.equals("") && val!=-1){
-                val=performOperation(val, currNum, operator);
-                operator="";
+            currNum=2;
+            if(val!=-1 && operator.equals("")){
+                val=(val*10)+currNum;
+                resultBox.setText(Integer.toString(val));
             } else{
                 val=currNum;
                 resultBox.setText(Integer.toString(val));
@@ -167,20 +179,20 @@ public class MainActivity extends AppCompatActivity {
         });
 
         num1Button.setOnClickListener(e->{
-            int currNum=1;
-            if(!operator.equals("") && val!=-1){
-                val=performOperation(val, currNum, operator);
-                operator="";
+            currNum=1;
+            if(val!=-1 && operator.equals("")){
+                val=(val*10)+currNum;
+                resultBox.setText(Integer.toString(val));
             } else{
                 val=currNum;
                 resultBox.setText(Integer.toString(val));
             }
         });
         num0Button.setOnClickListener(e->{
-            int currNum=0;
-            if(!operator.equals("") && val!=-1){
-                val=performOperation(val, currNum, operator);
-                operator="";
+            currNum=0;
+            if(val!=-1 && operator.equals("")){
+                val=(val*10)+currNum;
+                resultBox.setText(Integer.toString(val));
             } else{
                 val=currNum;
                 resultBox.setText(Integer.toString(val));
